@@ -98,8 +98,8 @@ Live apps:
 
   **Settings → Program** switches whose workout the app runs: **Edrin**
   (the default: a four-day dumbbell upper/lower program, calisthenics
-  on Saturday, and handstand practice, lateral raises and a dumbbell crunch
-  on Wednesday and Sunday) or **Andrew**
+  on Saturday, and handstand practice, lateral raises, reverse flyes and a
+  dumbbell crunch on Wednesday and Sunday) or **Andrew**
   (a seven-day gym program — heavy upper/lower, push/pull/legs, two Zone 2
   rest days). Each person keeps their own log, weights, body entries and
   awards; see `apps/workout/store.js`. Andrew's lifts are machines and

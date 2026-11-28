@@ -44,8 +44,9 @@ function offDay(dose) {
       {n:'Wrist Prep Rocks',m:'Forearms',s:'2× easy'},
       {line:'handstand',dose},
     ]},
-    {tag:null,ex:[
+    {tag:'Isolation',ex:[
       {n:'Lateral Raises',m:'Side Delts',s:'3×F'},
+      {n:'Reverse Flyes',m:'Rear Delts, Rhomboids, Mid Traps',s:'3×F',b:'30°',bc:'bench-30'},
     ]},
     {tag:'Core',ex:[
       {n:'Dumbbell Crunch',ld:1,m:'Upper Abs, Rectus Abdominis, Obliques',s:'3×F',b:'Flat 0°',bc:'bench-flat'},
@@ -177,10 +178,11 @@ const EDRIN = [
       /* Same reasoning as Monday's raises, and starker: the rear delt had
          two direct sets a week against ten-plus for the chest. Rows do feed
          it, but they split the work with lats, biceps and grip, and an
-         overhead press reaches it at ~11% MVIC. Four is the bottom of the
-         recommended 4-12, not the middle. Stacked on one day rather than
-         split because volume, not frequency, is what moves hypertrophy once
-         weekly sets are equated. */
+         overhead press reaches it at ~11% MVIC. Four alone is the bottom of
+         the recommended 4-12, so Wednesday and Sunday add three each since
+         2026-11-28, which makes ten. Those went on the off days to add sets,
+         not frequency: once weekly sets are equal, frequency is not what
+         moves hypertrophy. */
       {n:'Reverse Flyes',m:'Rear Delts, Rhomboids, Mid Traps',s:'4×F',b:'30°',bc:'bench-30'},
       {n:'Hammer Curls',m:'Brachialis, Brachioradialis, Biceps',s:'2×F'},
       {n:'Incline Curls',m:'Biceps Long Head, Short Head',s:'2×F',b:'55°',bc:'bench-55'},
@@ -325,7 +327,7 @@ const EDRIN = [
       {line:'lever',
        req:'bar', alt:{n:'Scapular Push-Ups',m:'Serratus Anterior, Traps, Core',s:'3×8-12'}},
     ]},
-    {tag:null,ex:[
+    {tag:'Strength',ex:[
       /* With no bar and no table there is no anchor, and with no anchor
          there is no true bodyweight pull — so the no-bar slot is a dumbbell
          row. It was first added for lat volume, when every lat set was on
@@ -373,7 +375,7 @@ const EDRIN = [
   ]},
 
   /* ── Wednesday and Sunday: the off days ──
-     Handstand practice, lateral raises, and one ab exercise.
+     Handstand practice, lateral and rear delt raises, and one ab exercise.
 
      Handstands first. Balance upside down is a skill more than a strength,
      and a skill is learned by doing it often: once a week, on Saturday,
@@ -395,6 +397,12 @@ const EDRIN = [
      failure, like every other day: on a raise this light, failure costs
      almost nothing. Wednesday and Sunday fall the day before Thursday's
      and Monday's raises, which may cost those a rep.
+
+     Reverse flyes follow for the same reasons: the rear delts are as
+     small, as light to load and as quick to recover, and they had four
+     direct sets a week, the fewest of anything trained here, against all
+     the pressing. Three on each off day takes them to ten. Same name and
+     bench angle as Thursday's, so they share one weight history.
 
      The ab exercise is Friday's dumbbell crunch, the dumbbell at arm's
      length past the head. The six-pack is the rectus abdominis, and
@@ -535,7 +543,7 @@ const ANDREW = [
    import by everything downstream, down to the weekday table streaks are
    counted on. */
 export const PEOPLE = [
-  { id:'edrin',  n:'Edrin',  sub:'Dumbbells and a bench. Upper/lower, calisthenics on Saturday, handstands, side delts and abs on the off days.' },
+  { id:'edrin',  n:'Edrin',  sub:'Dumbbells and a bench. Upper/lower, calisthenics on Saturday, handstands, delts and abs on the off days.' },
   { id:'andrew', n:'Andrew', sub:'Full gym, 7 days — heavy upper/lower, then push/pull/legs.' },
 ];
 export { USER };
