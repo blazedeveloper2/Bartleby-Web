@@ -34,6 +34,20 @@ import { USER } from './store.js?v=3d-oct14d';
               's' to count seconds anyway (a kick-up set is scored by the
               hold it catches, not by the attempts), '-' for nothing (a
               stretch has no better or worse). */
+
+/* The off days' card, the same on all three (why is at the end of EDRIN).
+   A function so each day gets its own copy rather than sharing one. */
+function offDay() {
+  return [
+    {tag:null,ex:[
+      {n:'Lateral Raises',m:'Side Delts',s:'3×F'},
+    ]},
+    {tag:'Core',ex:[
+      {n:'Dumbbell Crunch',ld:1,m:'Upper Abs, Rectus Abdominis, Obliques',s:'3×F',b:'Flat 0°',bc:'bench-flat'},
+    ]},
+  ];
+}
+
 const EDRIN = [
   {day:'mon',label:'Upper Push',sections:[
     /* Three sets on the compound that leads each day's focus: both chest
@@ -79,8 +93,9 @@ const EDRIN = [
          press needs far more load, and more triceps and traps, to get there.
          Six to twelve direct weekly sets is the common recommendation; the
          trial that actually measured side-delt growth used ten. Two days at
-         four lands on eight. Failure is not a substitute for the sets —
-         that trial's sets were to momentary failure too. */
+         four lands on eight, and the off days at the end of this list add
+         nine more. Failure is not a substitute for the sets — that trial's
+         sets were to momentary failure too. */
       {n:'Lateral Raises',m:'Side Delts',s:'4×F'},
     ]},
   ]},
@@ -105,8 +120,8 @@ const EDRIN = [
        req:'barbell', alt:{n:'Romanian Deadlifts',m:'Hamstrings, Glutes, Erectors',s:'2×F'}},
       /* Four sets, here and Friday. At two a day the calves had four sets
          a week, the least of any muscle in the program. Four a day makes
-         eight, the same as the side delts, and a set takes under a
-         minute.
+         eight, what the side delts had before the off days, and a set
+         takes under a minute.
          One leg at a time, standing on the flat bench with the heel off the
          side. On two legs, a pair of 52.5s split between both calves was the
          ceiling, and the grip went before the calves did. On one leg the
@@ -275,8 +290,46 @@ const EDRIN = [
      session list shows them as plain sessions.
      Saturday's Upper · Calisthenics day followed them out on 2026-10-18,
      also as the last entry; it is kept in archive/apps/workout/saturday.js.
-     Its sessions stay in bp_log under di 4 the same way. If it comes back
-     it goes back at index 4, so those sessions read as Saturdays again. */
+     Its sessions stay in bp_log under di 4 the same way.
+
+     The off days below took indexes 4, 5 and 6 back on 2026-11-28. */
+
+  /* The off days: lateral raises, and one ab exercise.
+
+     Side delts are what make the shoulders look wider, and they had eight
+     direct sets a week, all on Monday and Thursday. They are small, the
+     load is light and they recover within a day or two, so of everything
+     in the program they take frequency best. Frequency does not grow them
+     by itself, though: once weekly sets are equal, how they are spread
+     barely matters. The point is the nine extra sets, put on days where
+     they make no other session longer. That takes the week to seventeen.
+     Past about twenty the gains taper and the shoulder joint starts to
+     complain, so this is near the top. To failure, like every other day:
+     on a raise this light, failure costs almost nothing. Wednesday and
+     Sunday fall the day before Thursday's and Monday's raises, which may
+     cost those a rep.
+
+     The ab exercise is Friday's dumbbell crunch, the dumbbell at arm's
+     length past the head. The six-pack is the rectus abdominis, and
+     curling the spine is its job; this is the loaded version of that, so
+     it grows the muscle the way the raise grows the delt, and it
+     progresses by weight and lever instead of running out of reps. It
+     asks the lower back for nothing, which is why it is the crunch and
+     not the rollout: rollouts five days a week would load the lower back
+     on every one of them. Same name as Friday's, so they share one weight
+     history. It takes the rectus abdominis from about nine weekly sets
+     to about eighteen. Abs do not show from training them, though: that
+     is body fat.
+
+     Stored Saturday, Wednesday, Sunday on purpose. Index 4 was the
+     archived Saturday and 5 and 6 the old Wednesday and Sunday skill
+     days, so each index keeps the weekday it always had. The sessions
+     logged on those old days are older than `since`, and dayOn() below
+     keeps them off these days: they still count toward nothing and read
+     as plain sessions. */
+  {day:'sat',since:'2026-11-28',label:'Side Delts & Abs',sections:offDay()},
+  {day:'wed',since:'2026-11-28',label:'Side Delts & Abs',sections:offDay()},
+  {day:'sun',since:'2026-11-28',label:'Side Delts & Abs',sections:offDay()},
 ];
 
 /* Andrew's program: a full gym, seven days — heavy upper and lower, then
@@ -395,7 +448,7 @@ const ANDREW = [
    import by everything downstream, down to the weekday table streaks are
    counted on. */
 export const PEOPLE = [
-  { id:'edrin',  n:'Edrin',  sub:'Dumbbells, bench & calisthenics — upper/lower plus skill days.' },
+  { id:'edrin',  n:'Edrin',  sub:'Dumbbells and a bench. Upper/lower, with side delts and abs on the off days.' },
   { id:'andrew', n:'Andrew', sub:'Full gym, 7 days — heavy upper/lower, then push/pull/legs.' },
 ];
 export { USER };
@@ -582,6 +635,17 @@ export const LADDERS = {
 const MON_FIRST = { mon:0, tue:1, wed:2, thu:3, fri:4, sat:5, sun:6 };
 export const WEEK_ORDER = PROGRAM.map((_, i) => i)
   .sort((a, b) => MON_FIRST[PROGRAM[a].day] - MON_FIRST[PROGRAM[b].day]);
+
+/* The program day a session logged at index `di` on date `d` belongs to.
+   An index can be reused: Edrin's 4, 5 and 6 held days that were later
+   dropped, then the off days. A session from before the day now at that
+   index existed (its `since`) belongs to the old one, which is gone, so
+   it reads like any dropped day's session: undefined. Read logged
+   sessions through this, never straight off PROGRAM[di]. */
+export const dayOn = (di, d) => {
+  const day = PROGRAM[di];
+  return day && (!day.since || !d || d >= day.since) ? day : undefined;
+};
 
 /* Muscle name → SVG region id(s) on the body map.
 

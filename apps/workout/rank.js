@@ -36,14 +36,14 @@
    different things, and neither can stand in for the other.
    ═══════════════════════════════════════════════════════════ */
 
-import { PROGRAM, LADDERS, GYM_STEP } from './data.js?v=3d-nov16n';
+import { PROGRAM, LADDERS, GYM_STEP, dayOn } from './data.js?v=3d-nov28a';
 import { LIFTS, DB_LADDER, onLadder, SRC_LABEL, TIER_PCT, RANKS, rankFor, ord, verseFor, VERSE_NOTICE } from './standards.js?v=3d-oct14d';
 import { load, save, remove, todayStr, dateStr } from './store.js?v=3d-oct14d';
 /* An entry in bp_bw can now carry a waist and neck but no weight, so the
    last entry is no longer reliably the last bodyweight. Everything here that
    wants a weight goes through weighed(). */
 import { weighed, taped, navyBF, prof, snapshot as bodySnap, scoringRef } from './body.js?v=3d-nov16o';
-import { TIME_RESET, timeCount, sessions as timedSessions, fmtDur } from './sessions.js?v=3d-nov16n';
+import { TIME_RESET, timeCount, sessions as timedSessions, fmtDur } from './sessions.js?v=3d-nov28a';
 import { gripOn, gripAll, gripStanding, gripUnit, toGU, GRIP_UNITS, GRIP_HOW } from './grip.js?v=3d-nov05b';
 
 /* ── storage ── */
@@ -842,7 +842,7 @@ function provenTest() {
   const log = logAll(), days = dayLifts();
   return e => e.k === 'void' ? false
             : ('p' in e)     ? !!e.p
-            : log.some(s => s.d >= e.d && days[s.di]?.has(e.ex));
+            : log.some(s => s.d >= e.d && dayOn(s.di, s.d) && days[s.di].has(e.ex));
 }
 
 /* The corrected reading of bp_pr, and the one asymmetry the whole thing
@@ -1328,6 +1328,7 @@ export const levelNow = () => levelOf(logAll().length);
 function coverage(log) {
   const byWeek = new Map();
   log.forEach(e => {
+    if (!dayOn(e.di, e.d)) return;
     const k = dateStr(weekStart(dOf(e.d)));
     if (!byWeek.has(k)) byWeek.set(k, new Map());
     const m = byWeek.get(k);
@@ -1404,7 +1405,7 @@ export function stats() {
      days' places. */
   const weeks = new Map();
   log.forEach(e => {
-    if (!PROGRAM[e.di]) return;
+    if (!dayOn(e.di, e.d)) return;
     const k = dateStr(weekStart(dOf(e.d)));
     if (!weeks.has(k)) weeks.set(k, new Set());
     weeks.get(k).add(e.di);
@@ -2154,7 +2155,7 @@ function heatmapHTML(s) {
          paint Monday (made up) and Tuesday (trained on) both. */
       else if (cov === 'done') {
         cls = 'hit';
-        tip = `${fmtD(ds)}, ${s.log.filter(e => e.d === ds).map(e => PROGRAM[e.di]?.label).join(', ') || 'session'}`;
+        tip = `${fmtD(ds)}, ${s.log.filter(e => e.d === ds).map(e => dayOn(e.di, e.d)?.label).join(', ') || 'session'}`;
       }
       /* A made-up day is a done day, all the way down: Tuesday reads as
          trained and says so on hover exactly the way a session done on the
@@ -2162,7 +2163,7 @@ function heatmapHTML(s) {
       else if (made)                             cls = 'hit',    tip = `${fmtD(ds)}, ${label}`;
       else if (ds === today)                     cls = 'open',   tip = `Today, ${label}`;
       else if (s.firstDate && ds >= s.firstDate) {
-        const other = s.log.filter(e => e.d === ds).map(e => PROGRAM[e.di]?.label).filter(Boolean);
+        const other = s.log.filter(e => e.d === ds).map(e => dayOn(e.di, e.d)?.label).filter(Boolean);
         cls = 'miss';
         tip = `${fmtD(ds)}, ${label} missed${other.length ? ` (trained ${other.join(', ')} instead)` : ''}`;
       }
@@ -2406,7 +2407,7 @@ function badgesHTML(ach, flat) {
 function historyHTML(s) {
   if (!s.sessions) return '';
   const rows = [...s.log].reverse().slice(0, 12).map(e => {
-    const day = PROGRAM[e.di];
+    const day = dayOn(e.di, e.d);
     return `<div class="pg-s-row" data-act="pg-open" data-d="${e.d}" data-di="${e.di}" role="button" tabindex="0" aria-expanded="false" title="Show what you did">
       <span class="day-badge ${day?.day || ''}">${day?.day || '—'}</span>
       <div class="pg-s-body"><div class="pg-s-n">${day?.label || 'Session'}</div><div class="pg-s-d">${fmtD(e.d)}, ${e.sets} sets</div></div>
@@ -2431,7 +2432,7 @@ function historyHTML(s) {
    program, since an equipment switch or a skill step since then changes
    which of the two the history was filed under. */
 export function sessionDetailHTML(d, di) {
-  const day = PROGRAM[di];
+  const day = dayOn(di, d);
   if (!day) return '';
   const hist = histAll();
   const on = k => (hist[k] || []).filter(e => e.d === d && Array.isArray(e.s) && e.s.some(n => n > 0)).pop();

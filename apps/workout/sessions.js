@@ -24,7 +24,7 @@
    average rather than dragging them down.
    ═══════════════════════════════════════════════════════════ */
 
-import { PROGRAM } from './data.js?v=3d-nov16n';
+import { PROGRAM, dayOn } from './data.js?v=3d-nov28a';
 import { load, save, todayStr, dateStr } from './store.js?v=3d-oct14d';
 
 const KEY = 'bp_time';
@@ -94,7 +94,7 @@ export function sessions() {
     return { d, di, live, done: !!r.done, part: !!r.part, start: r.s,
              ms: activeMs(r, live), sets: r.ev.filter(e => e[2] === 's').length,
              ex: perExercise(r) };
-  }).filter(s => PROGRAM[s.di]).sort((a, b) => a.start - b.start);
+  }).filter(s => dayOn(s.di, s.d)).sort((a, b) => a.start - b.start);
 }
 
 export function today(di) {

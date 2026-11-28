@@ -42,5 +42,8 @@ strength standards. Saturday sessions already logged stay in `bp_log` under
 
 ### To restore
 
-Paste the object in `SATURDAY` back into `EDRIN` as its last entry (index 4,
-right after Friday), so old Saturday logs line up with it again.
+Since 2026-11-28, index 4 holds the Saturday off day (Side Delts & Abs). To
+bring the calisthenics day back, put the sections from `SATURDAY` into that
+entry rather than adding a new one, so Saturday stays at index 4. Old
+Saturday sessions stay out of the counts while that entry's `since` is
+2026-11-28, which is what `dayOn()` in `data.js` reads.

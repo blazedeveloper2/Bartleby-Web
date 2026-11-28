@@ -31,12 +31,12 @@
    map stands in and works the same way.
    ═══════════════════════════════════════════════════════════ */
 
-import { PROGRAM, MMAP } from './data.js?v=3d-nov16n';
+import { PROGRAM, MMAP, dayOn } from './data.js?v=3d-nov28a';
 import { load, save } from './store.js?v=3d-oct14d';
 import { REGIONS, regionsOfMuscle, regionOfMapId } from './muscles3d.js?v=3d-oct16g';
 import { MUSCLE_SVG } from './bodymap.js?v=3d-oct14d';
-import { resEx, setCountOf } from './rank.js?v=3d-nov16o';
-import { weekWork, lastDone } from './sessions.js?v=3d-nov16n';
+import { resEx, setCountOf } from './rank.js?v=3d-nov28a';
+import { weekWork, lastDone } from './sessions.js?v=3d-nov28a';
 
 /* ── the reference ──
 
@@ -437,7 +437,7 @@ function lastWorked() {
   const stamp = (ex, t) => { for (const [id, tier] of tiersOf(ex.m || '')) if (tier < 3 && t > (when.get(id) || 0)) when.set(id, t); };
   for (const [n, t] of lastDone()) { const e = exs.get(n); if (e) stamp(e.ex, t); }
   for (const e of load('bp_log', [])) {
-    const day = PROGRAM[e.di];
+    const day = dayOn(e.di, e.d);
     if (!day || !e.d) continue;
     const t = new Date(e.d + 'T18:00').getTime();
     day.sections.forEach(sec => sec.opt || sec.ex.forEach(raw => stamp(resEx(raw), t)));
