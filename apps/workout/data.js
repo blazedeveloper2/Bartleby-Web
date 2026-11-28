@@ -35,10 +35,15 @@ import { USER } from './store.js?v=3d-oct14d';
               hold it catches, not by the attempts), '-' for nothing (a
               stretch has no better or worse). */
 
-/* The off days' card, the same on all three (why is at the end of EDRIN).
-   A function so each day gets its own copy rather than sharing one. */
-function offDay() {
+/* Wednesday's and Sunday's card (why is at the end of EDRIN). The same
+   on both but for the handstand's dose: 'p' practice, 'l' lighter. A
+   function so each day gets its own copy rather than sharing one. */
+function offDay(dose) {
   return [
+    {tag:'Skill',ex:[
+      {n:'Wrist Prep Rocks',m:'Forearms',s:'2× easy'},
+      {line:'handstand',dose},
+    ]},
     {tag:null,ex:[
       {n:'Lateral Raises',m:'Side Delts',s:'3×F'},
     ]},
@@ -93,9 +98,9 @@ const EDRIN = [
          press needs far more load, and more triceps and traps, to get there.
          Six to twelve direct weekly sets is the common recommendation; the
          trial that actually measured side-delt growth used ten. Two days at
-         four lands on eight, and the off days at the end of this list add
-         nine more. Failure is not a substitute for the sets — that trial's
-         sets were to momentary failure too. */
+         four lands on eight, and Saturday and the off days at the end of
+         this list add nine more. Failure is not a substitute for the sets
+         — that trial's sets were to momentary failure too. */
       {n:'Lateral Raises',m:'Side Delts',s:'4×F'},
     ]},
   ]},
@@ -284,30 +289,112 @@ const EDRIN = [
     ]},
   ]},
   /* The Wednesday and Sunday skill-practice days were here from 2026-09-23
-     to 2026-10-14. They were the last two entries, so dropping them moved
-     no other day's index. Sessions logged on them stay in bp_log under
-     di 5 and 6; nothing counts them toward a week any more, and the
-     session list shows them as plain sessions.
-     Saturday's Upper · Calisthenics day followed them out on 2026-10-18,
-     also as the last entry; it is kept in archive/apps/workout/saturday.js.
-     Its sessions stay in bp_log under di 4 the same way.
+     to 2026-10-14, and Saturday's calisthenics day until 2026-10-18. All
+     three came back on 2026-11-28, at the same indexes (see the end of
+     this list). */
 
-     The off days below took indexes 4, 5 and 6 back on 2026-11-28. */
+  /* ── Saturday: calisthenics ──
+     Archived 2026-10-18, back 2026-11-28 with lateral raises added and
+     nothing else changed. Upper-body + core only, on purpose: Friday's
+     RDLs and thrusts are ~24h old on Saturday morning, while the push
+     muscles have had five days and the pull muscles two. Structure follows
+     the r/bodyweightfitness Recommended Routine — skill work fresh at the
+     front, strength work at 3×5-8 (progress to a harder variation at the
+     top of the range), body-line holds at the end. The skill block is the
+     inversion ladder: the wall hold builds the shape and the frog stand
+     builds the balance, and when both are clean they merge into
+     freestanding work. Keep the holds honest rather than long. This is
+     where each step is tested; Wednesday and Sunday practise it. */
+  {day:'sat',since:'2026-11-28',label:'Calisthenics',sections:[
+    {tag:'Skill',ex:[
+      {n:'Wrist Prep Rocks',m:'Forearms',s:'2× easy'},
+      {line:'handstand'},
+      /* Opens on the first hand-balance a beginner can actually hold:
+         squat, knees on bent elbows, lean until the feet float. It teaches
+         the forward lean and finger-pressure balance every inversion runs
+         on. The rest of the ladder and what passes each step are in
+         LADDERS below. */
+      {line:'planche'},
+      /* No-bar alts on this day stay bodyweight — a dumbbell row would keep
+         the pull muscles fed but trains none of the straight-arm scapular
+         control the skill work is for. Scapular push-ups need no kit at all:
+         in a plank with arms locked, let the chest sink between the shoulder
+         blades, then push the floor away until the upper back rounds —
+         elbows never bend. Protraction instead of the pull's retraction,
+         which is exactly the shape a handstand loads. */
+      {line:'lever',
+       req:'bar', alt:{n:'Scapular Push-Ups',m:'Serratus Anterior, Traps, Core',s:'3×8-12'}},
+    ]},
+    {tag:null,ex:[
+      /* With no bar and no table there is no anchor, and with no anchor
+         there is no true bodyweight pull — so the no-bar slot is a dumbbell
+         row. It was first added for lat volume, when every lat set was on
+         Thursday; Monday's rows have covered that since 2026-11-16. It
+         stays because it is the day's only pull against six pressing sets,
+         and the rear delts and mid traps get a second day from it. This is
+         the one loaded movement on a bodyweight day, and it is here
+         because a body maneuver cannot load the lats without an anchor. */
+      {n:'Chin-Ups',m:'Lats, Biceps, Rhomboids, Forearms',s:'3×5-8',
+       req:'bar', alt:{n:'Single-Arm Rows',m:'Lats, Rhomboids, Rear Delts, Biceps',s:'3×F /arm',b:'Flat 0°',bc:'bench-flat'}},
+      {line:'pushup'},
+      /* The strength line that ends at the handstand push-up: pike on the
+         floor → feet up on the bench → against the wall. */
+      {line:'hspu'},
+      /* Bench dips are gone. This day already ran nine pressing sets
+         against no loaded pull -- at the time, the no-bar pull slot spent
+         itself on scapular control instead. Dips were the redundant
+         end of that: the triceps take Monday's overhead extensions plus
+         every pressing set above, and shoulder-extension dips at depth are
+         the one shape this program asks the front of the shoulder to hold
+         nowhere else. Cutting them takes the day to six pressing sets
+         without touching the handstand line, which is what the day is for. */
+    ]},
+    /* After the pressing, not before: the pike and wall work should get
+       the delts fresh. Why there are raises on Saturday at all is with
+       the off days below. */
+    {tag:'Isolation',ex:[
+      {n:'Lateral Raises',m:'Side Delts',s:'3×F'},
+    ]},
+    /* The rollout takes the hollow hold's slot rather than adding to it,
+       and this block is the day's ab work: Saturday has no crunch, unlike
+       the off days. This is the week's second rollout, not its only one;
+       Tuesday opens its core block with the same movement. It is the same
+       body line the hold trains, but moving and loaded, with the arms
+       overhead: that shoulder position is what a handstand asks for, which
+       is why this sits on the day that builds toward one. Progress by
+       rolling further out, not by adding reps, and keep the pelvis tucked
+       the whole way — a rollout that turns into lumbar extension is a
+       low-back exercise, and Friday's RDLs left the erectors ~24h old. No
+       wheel swaps it straight back to the hollow hold. */
+    {tag:'Core',ex:[
+      {line:'rollout', req:'wheel', alt:{line:'hollow'}},
+      {line:'arch'},
+    ]},
+  ]},
 
-  /* The off days: lateral raises, and one ab exercise.
+  /* ── Wednesday and Sunday: the off days ──
+     Handstand practice, lateral raises, and one ab exercise.
+
+     Handstands first. Balance upside down is a skill more than a strength,
+     and a skill is learned by doing it often: once a week, on Saturday,
+     is too slow. The practice doses in LADDERS are lighter than
+     Saturday's, and every hold ends with a few seconds still in it, so
+     it costs the pressing days nothing. Sunday gets the lighter of the
+     two: it falls between Saturday's pressing and Monday's, so it is the
+     first thing to drop if Monday's presses slip or the wrists ache.
 
      Side delts are what make the shoulders look wider, and they had eight
      direct sets a week, all on Monday and Thursday. They are small, the
      load is light and they recover within a day or two, so of everything
      in the program they take frequency best. Frequency does not grow them
      by itself, though: once weekly sets are equal, how they are spread
-     barely matters. The point is the nine extra sets, put on days where
-     they make no other session longer. That takes the week to seventeen.
-     Past about twenty the gains taper and the shoulder joint starts to
-     complain, so this is near the top. To failure, like every other day:
-     on a raise this light, failure costs almost nothing. Wednesday and
-     Sunday fall the day before Thursday's and Monday's raises, which may
-     cost those a rep.
+     barely matters. The point is the nine extra sets here and on
+     Saturday, put where they make no other session much longer. That
+     takes the week to seventeen. Past about twenty the gains taper and
+     the shoulder joint starts to complain, so this is near the top. To
+     failure, like every other day: on a raise this light, failure costs
+     almost nothing. Wednesday and Sunday fall the day before Thursday's
+     and Monday's raises, which may cost those a rep.
 
      The ab exercise is Friday's dumbbell crunch, the dumbbell at arm's
      length past the head. The six-pack is the rectus abdominis, and
@@ -315,21 +402,21 @@ const EDRIN = [
      it grows the muscle the way the raise grows the delt, and it
      progresses by weight and lever instead of running out of reps. It
      asks the lower back for nothing, which is why it is the crunch and
-     not the rollout: rollouts five days a week would load the lower back
-     on every one of them. Same name as Friday's, so they share one weight
-     history. It takes the rectus abdominis from about nine weekly sets
-     to about eighteen. Abs do not show from training them, though: that
-     is body fat.
+     not the rollout: Tuesday and Saturday already roll out, and five
+     days of it would load the lower back on every one. Same name as
+     Friday's, so they share one weight history. With Saturday's core
+     block it takes the rectus abdominis from about nine weekly sets to
+     about eighteen. Abs do not show from training them, though: that is
+     body fat.
 
-     Stored Saturday, Wednesday, Sunday on purpose. Index 4 was the
-     archived Saturday and 5 and 6 the old Wednesday and Sunday skill
-     days, so each index keeps the weekday it always had. The sessions
-     logged on those old days are older than `since`, and dayOn() below
-     keeps them off these days: they still count toward nothing and read
-     as plain sessions. */
-  {day:'sat',since:'2026-11-28',label:'Side Delts & Abs',sections:offDay()},
-  {day:'wed',since:'2026-11-28',label:'Side Delts & Abs',sections:offDay()},
-  {day:'sun',since:'2026-11-28',label:'Side Delts & Abs',sections:offDay()},
+     Stored Saturday, Wednesday, Sunday on purpose: each index keeps the
+     weekday it always had. The sessions logged on the old days there are
+     older than `since`, and dayOn() below keeps them off these days:
+     they still count toward nothing and read as plain sessions. What was
+     lifted and held in them is filed by exercise name, so the exercise
+     lab still has it. */
+  {day:'wed',since:'2026-11-28',label:'Handstands, Delts & Abs',sections:offDay('p')},
+  {day:'sun',since:'2026-11-28',label:'Handstands, Delts & Abs',sections:offDay('l')},
 ];
 
 /* Andrew's program: a full gym, seven days — heavy upper and lower, then
@@ -448,7 +535,7 @@ const ANDREW = [
    import by everything downstream, down to the weekday table streaks are
    counted on. */
 export const PEOPLE = [
-  { id:'edrin',  n:'Edrin',  sub:'Dumbbells and a bench. Upper/lower, with side delts and abs on the off days.' },
+  { id:'edrin',  n:'Edrin',  sub:'Dumbbells and a bench. Upper/lower, calisthenics on Saturday, handstands, side delts and abs on the off days.' },
   { id:'andrew', n:'Andrew', sub:'Full gym, 7 days — heavy upper/lower, then push/pull/legs.' },
 ];
 export { USER };
@@ -469,7 +556,8 @@ export const GYM_STEP = USER === 'andrew' ? 5 : null;
      s       Saturday's prescription, where the step is tested
      p, l    the practice and lighter doses, for a day that names one in
              `dose`; each falls back to the heavier one when a step does
-             not name its own. No day in the program does at the moment.
+             not name its own. Wednesday's handstand practice is 'p',
+             Sunday's 'l'.
      up      what you should be able to do before moving on — the top step
              has none
 

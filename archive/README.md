@@ -29,21 +29,15 @@ app is restored.
 4. Restore the Scripture entries in the root `README.md` and `manifest.json`
    description if you care to.
 
-## Edrin's Saturday workout (archived 2026-10-18)
+## Edrin's Saturday workout (archived 2026-10-18, restored 2026-11-28)
 
-The Upper · Calisthenics day (skill ladders, chin-ups/rows, push-up and
-HSPU lines, rollout and arch hold) was cut from `EDRIN` in
-`apps/workout/data.js` and kept unchanged in `apps/workout/saturday.js`.
+The Upper · Calisthenics day was cut from `EDRIN` in `apps/workout/data.js`
+on 2026-10-18 and kept in `apps/workout/saturday.js`. It is back in the
+program as of 2026-11-28, as Saturday's Calisthenics day at index 4, with
+lateral raises added. `saturday.js` stays here only as the copy that was
+archived.
 
-Everything it pointed at is still live in the app and was left alone: the
-`LADDERS` it names, the how-to and animation entries for its moves, and their
-strength standards. Saturday sessions already logged stay in `bp_log` under
-`di 4`; they just aren't counted toward a week while the day is gone.
-
-### To restore
-
-Since 2026-11-28, index 4 holds the Saturday off day (Side Delts & Abs). To
-bring the calisthenics day back, put the sections from `SATURDAY` into that
-entry rather than adding a new one, so Saturday stays at index 4. Old
-Saturday sessions stay out of the counts while that entry's `since` is
-2026-11-28, which is what `dayOn()` in `data.js` reads.
+Saturday sessions from 2026-08-18 to 2026-10-18 stay out of the week counts,
+because the day's `since` is 2026-11-28 (see `dayOn()` in `data.js`). Their
+per-exercise numbers are filed by exercise name, so the exercise lab still
+has them.
