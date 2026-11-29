@@ -31,12 +31,12 @@
    map stands in and works the same way.
    ═══════════════════════════════════════════════════════════ */
 
-import { PROGRAM, MMAP, dayOn } from './data.js?v=3d-nov28c';
+import { PROGRAM, MMAP, dayOn } from './data.js?v=3d-nov28d';
 import { load, save } from './store.js?v=3d-oct14d';
 import { REGIONS, regionsOfMuscle, regionOfMapId } from './muscles3d.js?v=3d-oct16g';
 import { MUSCLE_SVG } from './bodymap.js?v=3d-oct14d';
-import { resEx, setCountOf } from './rank.js?v=3d-nov28c';
-import { weekWork, lastDone } from './sessions.js?v=3d-nov28c';
+import { resEx, setCountOf } from './rank.js?v=3d-nov28d';
+import { weekWork, lastDone } from './sessions.js?v=3d-nov28d';
 
 /* ── the reference ──
 

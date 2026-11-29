@@ -187,6 +187,16 @@ const EDRIN = [
       {n:'Hammer Curls',m:'Brachialis, Brachioradialis, Biceps',s:'2×F'},
       {n:'Incline Curls',m:'Biceps Long Head, Short Head',s:'2×F',b:'55°',bc:'bench-55'},
       {n:'Lateral Raises',m:'Side Delts',s:'4×F'},
+      /* Added 2026-11-28. The triceps had two direct sets a week, Monday's,
+         against six for the biceps, and they are most of the upper arm.
+         Pressing works them every upper day, but mostly the lateral and
+         medial heads: the long head also crosses the shoulder, so it is
+         only fully stretched with the arm overhead, and that stretch is
+         where it grew most (Maeo et al.). Overhead, then, and the same
+         movement as Monday's, so the two days share one weight history.
+         Last in the block so this week's ticks stay on the exercises
+         they were made on. */
+      {n:'Overhead Tricep Extensions',m:'Triceps Long Head, Lateral Head',s:'2×F',b:'55°',bc:'bench-55'},
     ]},
   ]},
   {day:'fri',label:'Lower Hams & Glutes',sections:[

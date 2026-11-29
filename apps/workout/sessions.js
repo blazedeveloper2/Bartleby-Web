@@ -24,7 +24,7 @@
    average rather than dragging them down.
    ═══════════════════════════════════════════════════════════ */
 
-import { PROGRAM, dayOn } from './data.js?v=3d-nov28c';
+import { PROGRAM, dayOn } from './data.js?v=3d-nov28d';
 import { load, save, todayStr, dateStr } from './store.js?v=3d-oct14d';
 
 const KEY = 'bp_time';
